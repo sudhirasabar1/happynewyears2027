@@ -1,0 +1,781 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE html>
+<html b:version='2' class='v2' expr:dir='data:blog.languageDirection' lang='en' xmlns='http://www.w3.org/1999/xhtml' xmlns:b='http://www.google.com/2005/gml/b' xmlns:data='http://www.google.com/2005/gml/data' xmlns:expr='http://www.google.com/2005/gml/expr'>
+<head>
+<meta content='width=device-width, initial-scale=1, viewport-fit=cover' name='viewport'/>
+<meta content='#0e1240' name='theme-color'/>
+<title>A New Year 2027 surprise for you 🎆</title>
+<meta content='Someone sent you a New Year 2027 surprise. Tap to open your gift, watch the fireworks and see your 2027 fortune.' name='description'/>
+<meta content='website' property='og:type'/>
+<meta content='A New Year 2027 surprise for you 🎆' property='og:title'/>
+<meta content='Someone sent you a New Year 2027 surprise. Tap to open your gift, watch the fireworks and see your 2027 fortune.' property='og:description'/>
+<meta expr:content='data:blog.url' property='og:url'/>
+<meta content='summary_large_image' name='twitter:card'/>
+<meta content='A New Year 2027 surprise for you 🎆' name='twitter:title'/>
+<meta content='Someone sent you a New Year 2027 surprise. Tap to open your gift, watch the fireworks and see your 2027 fortune.' name='twitter:description'/>
+<!-- OG IMAGE: upload a 1200x630 image (e.g. to a Blogger post) and paste its URL, then remove the comment marks:
+<meta property="og:image" content="https://YOUR-IMAGE-URL.jpg"/>
+<meta name="twitter:image" content="https://YOUR-IMAGE-URL.jpg"/>
+-->
+<link href='https://fonts.googleapis.com' rel='preconnect'/>
+<link crossorigin='' href='https://fonts.gstatic.com' rel='preconnect'/>
+<link href='https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&amp;family=Great+Vibes&amp;family=Poppins:wght@400;500;600&amp;display=swap' rel='stylesheet'/>
+<b:skin><![CDATA[
+/* -----------------------------------------------
+   Blogger Template: New Year 2027 Wishing Script
+   Author: Alcash Zone
+   ----------------------------------------------- */
+/* =========================================================
+   NEW YEAR 2027 WISHING SCRIPT  ·  Alcash Zone
+   EASY CUSTOMISATION: change the colours below.
+   ========================================================= */
+:root{
+  --bg-1:#060918;          /* deepest navy */
+  --bg-2:#0e1240;          /* navy */
+  --bg-3:#2b1260;          /* royal purple glow */
+  --gold:#f4c25b;          /* main gold */
+  --gold-light:#fff1c2;    /* highlight gold */
+  --gold-dark:#b9822a;     /* deep gold */
+  --rose:#ff7eb6;          /* accent for sparkles */
+  --text:#f4efff;          /* main text */
+  --muted:#b9b3d6;         /* secondary text */
+  --card:rgba(20,18,58,.72);
+  --line:rgba(244,194,91,.28);
+  --radius:22px;
+  --font-display:'Cinzel',Georgia,'Times New Roman',serif;
+  --font-script:'Great Vibes','Brush Script MT',cursive;
+  --font-body:'Poppins',system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;background-color:#04050f}
+body{
+  margin:0;min-height:100vh;color:var(--text);font-family:var(--font-body);
+  font-size:16px;line-height:1.55;overflow-x:hidden;
+  background:
+    radial-gradient(ellipse 90% 55% at 50% -5%, rgba(110,60,200,.55), transparent 70%),
+    radial-gradient(ellipse 60% 40% at 85% 35%, rgba(244,194,91,.10), transparent 70%),
+    radial-gradient(ellipse 70% 50% at 10% 70%, rgba(80,40,170,.35), transparent 70%),
+    linear-gradient(180deg,var(--bg-2) 0%,var(--bg-1) 55%,#04050f 100%);
+  background-repeat:no-repeat;
+  -webkit-tap-highlight-color:transparent;
+}
+a{color:var(--gold)}
+button,input{font:inherit}
+:focus-visible{outline:3px solid var(--gold-light);outline-offset:3px;border-radius:8px}
+
+/* fireworks / confetti canvas: always behind content, never blocks taps */
+#fx{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.ny-wrap{position:relative;z-index:1;width:100%;max-width:780px;margin:0 auto;padding:12px 16px 110px}
+
+/* ---------- top bar ---------- */
+.topbar{display:flex;justify-content:flex-end;padding:4px 0 6px}
+.sound-btn{
+  display:inline-flex;align-items:center;gap:8px;cursor:pointer;
+  background:rgba(255,255,255,.06);color:var(--text);border:1px solid var(--line);
+  border-radius:999px;padding:7px 14px;font-size:.85rem;
+}
+.sound-btn[aria-pressed="true"]{background:rgba(244,194,91,.16);border-color:var(--gold)}
+
+/* ---------- ad slots (Adsterra) ---------- */
+.ad-slot{
+  position:relative;display:flex;align-items:center;justify-content:center;
+  margin:16px auto;max-width:100%;overflow:hidden;clear:both;
+}
+.ad-slot.is-empty{border:1.5px dashed rgba(185,179,214,.45);border-radius:10px;background:rgba(255,255,255,.03)}
+.ad-slot.is-empty::before{
+  content:attr(data-label);color:var(--muted);font-size:.78rem;letter-spacing:.02em;text-align:center;padding:6px;
+}
+.ad-slot.no-placeholder.is-empty{border:0;background:none}
+.ad-slot.no-placeholder.is-empty::before{content:none}
+.ad-728x90{width:728px;min-height:90px}
+.ad-320x50{width:320px;min-height:50px}
+.ad-300x250{width:300px;min-height:250px}
+.ad-468x60{width:468px;min-height:60px}
+.ad-desktop{display:none}
+@media (min-width:768px){.ad-desktop{display:flex}.ad-mobile{display:none}}
+
+/* ---------- gift intro ---------- */
+.stage{position:relative;text-align:center;padding:10px 0 4px}
+.gift-intro{display:flex;flex-direction:column;align-items:center;padding:18px 0 8px}
+.gift-intro h1{
+  font-family:var(--font-display);font-weight:700;font-size:clamp(1.35rem,5.2vw,2.1rem);
+  line-height:1.25;margin:0 0 6px;color:var(--gold-light);max-width:620px;overflow-wrap:anywhere;
+}
+.gift-intro p{margin:0 0 22px;color:var(--muted)}
+.gift{
+  position:relative;width:180px;height:190px;border:0;background:none;cursor:pointer;padding:0;
+  animation:giftIdle 2.4s ease-in-out infinite;
+}
+.gift .glow{position:absolute;left:50%;top:58%;width:280px;height:280px;transform:translate(-50%,-50%);
+  background:radial-gradient(circle,rgba(244,194,91,.45),transparent 65%);pointer-events:none}
+.gift .box{position:absolute;left:15px;bottom:0;width:150px;height:118px;border-radius:10px;
+  background:linear-gradient(135deg,#8c2bd9 0%,#5a17a8 55%,#3c0e7a 100%);
+  box-shadow:inset 0 -10px 20px rgba(0,0,0,.25),0 18px 40px rgba(0,0,0,.45)}
+.gift .box::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:26px;transform:translateX(-50%);
+  background:linear-gradient(90deg,var(--gold-dark),var(--gold-light),var(--gold))}
+.gift .lid{position:absolute;left:5px;top:42px;width:170px;height:38px;border-radius:9px;z-index:2;
+  background:linear-gradient(135deg,#a540f0,#6a1fc0);box-shadow:0 6px 14px rgba(0,0,0,.35);transform-origin:20% 100%}
+.gift .lid::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:28px;transform:translateX(-50%);
+  background:linear-gradient(90deg,var(--gold-dark),var(--gold-light),var(--gold))}
+.gift .bow{position:absolute;left:50%;top:-30px;width:90px;height:36px;transform:translateX(-50%)}
+.gift .bow::before,.gift .bow::after{content:"";position:absolute;top:2px;width:42px;height:30px;border:7px solid var(--gold);border-radius:50% 50% 50% 50%/60% 60% 40% 40%}
+.gift .bow::before{left:0;transform:rotate(-18deg)}
+.gift .bow::after{right:0;transform:rotate(18deg)}
+.tap-hint{margin-top:22px;font-weight:600;color:var(--gold);letter-spacing:.03em;animation:pulse 1.6s ease-in-out infinite}
+.gift.shake{animation:giftShake .55s linear}
+.gift.open .lid{animation:lidPop .7s cubic-bezier(.2,.8,.3,1) forwards}
+.gift.open .glow{animation:burstGlow .8s ease-out forwards}
+.gift-intro.leaving{animation:fadeOut .45s ease forwards}
+
+@keyframes giftIdle{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-8px) rotate(-1.5deg)}}
+@keyframes giftShake{0%,100%{transform:rotate(0)}15%{transform:rotate(-9deg)}30%{transform:rotate(8deg)}45%{transform:rotate(-7deg)}60%{transform:rotate(6deg)}75%{transform:rotate(-4deg)}90%{transform:rotate(2deg)}}
+@keyframes lidPop{0%{transform:translateY(0) rotate(0)}100%{transform:translate(40px,-150px) rotate(38deg);opacity:0}}
+@keyframes burstGlow{0%{transform:translate(-50%,-50%) scale(1);opacity:1}100%{transform:translate(-50%,-50%) scale(2.6);opacity:0}}
+@keyframes pulse{0%,100%{opacity:.55}50%{opacity:1}}
+@keyframes fadeOut{to{opacity:0;transform:scale(.92)}}
+
+/* ---------- the show ---------- */
+.show{display:none;text-align:center}
+.show.on{display:block;animation:showIn .9s cubic-bezier(.2,.8,.3,1) both}
+@keyframes showIn{from{opacity:0;transform:translateY(24px) scale(.97)}to{opacity:1;transform:none}}
+.sender{margin:8px 0 0;min-height:1em}
+.sender .name{
+  display:inline-block;font-family:var(--font-script);font-weight:400;
+  font-size:clamp(3.4rem,16vw,6.4rem);line-height:1.15;padding:0 .18em;max-width:100%;overflow-wrap:anywhere;
+  background:linear-gradient(100deg,var(--gold-dark) 0%,var(--gold) 25%,#fff 45%,var(--gold-light) 55%,var(--gold) 75%,var(--gold-dark) 100%);
+  background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;
+  animation:shimmer 3.2s linear infinite;filter:drop-shadow(0 2px 14px rgba(244,194,91,.35));
+}
+@keyframes shimmer{from{background-position:120% 0}to{background-position:-100% 0}}
+.wishes{margin:2px 0 6px;font-size:clamp(1rem,3.6vw,1.25rem);color:var(--muted);letter-spacing:.04em}
+.title{
+  margin:0;font-family:var(--font-display);font-weight:900;line-height:1.05;
+  font-size:clamp(2.1rem,9.5vw,4.4rem);letter-spacing:.02em;
+  background:linear-gradient(180deg,#fff7db 0%,var(--gold-light) 25%,var(--gold) 60%,var(--gold-dark) 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 0 18px rgba(244,194,91,.35));
+}
+.year{display:flex;justify-content:center;align-items:center;gap:.04em;margin:10px 0 6px;
+  font-family:var(--font-display);font-weight:900;font-size:clamp(4.2rem,22vw,9.5rem);line-height:1;perspective:600px}
+.year .digit{display:inline-block;width:.78em;text-align:center;
+  background:linear-gradient(180deg,#fffbe9 0%,var(--gold-light) 30%,var(--gold) 65%,var(--gold-dark) 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 22px rgba(244,194,91,.45))}
+.flip{position:relative;display:inline-block;width:.78em;height:1em}
+.flip .digit{position:absolute;left:0;top:0;backface-visibility:hidden;transform-origin:50% 50%}
+.flip .new{transform:rotateX(-90deg);opacity:0}
+.flip.go .old{animation:flipOut .55s ease-in forwards}
+.flip.go .new{animation:flipIn .6s .5s cubic-bezier(.2,.9,.3,1.3) forwards}
+@keyframes flipOut{to{transform:rotateX(90deg);opacity:0}}
+@keyframes flipIn{from{transform:rotateX(-90deg);opacity:0}to{transform:rotateX(0);opacity:1}}
+.year-sub{margin:0 0 6px;color:var(--muted);font-size:.95rem}
+
+.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:20px 18px;margin:22px auto 0;max-width:640px;box-shadow:0 20px 50px rgba(0,0,0,.35)}
+.panel h2{margin:0 0 4px;font-family:var(--font-display);font-size:1.3rem;color:var(--gold-light);font-weight:700}
+.panel .lead{margin:0 0 14px;color:var(--muted);font-size:.95rem}
+
+/* countdown */
+.countdown{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.cd-box{background:rgba(6,9,24,.55);border:1px solid rgba(244,194,91,.22);border-radius:14px;padding:12px 4px 8px}
+.cd-num{display:block;font-family:var(--font-display);font-weight:700;font-size:clamp(1.6rem,7vw,2.4rem);line-height:1.1;color:var(--gold-light);font-variant-numeric:tabular-nums}
+.cd-label{display:block;font-size:.72rem;color:var(--muted);letter-spacing:.06em;margin-top:2px}
+.newyear-msg{display:none;font-family:var(--font-display);font-size:clamp(1.5rem,6vw,2.2rem);font-weight:900;color:var(--gold);margin:4px 0}
+.is-newyear .countdown{display:none}
+.is-newyear .newyear-msg{display:block}
+
+/* fortune */
+.fortune{position:relative;overflow:hidden;
+  background:linear-gradient(150deg,rgba(68,28,140,.85),rgba(18,16,60,.9) 60%);border-color:rgba(244,194,91,.45)}
+.fortune::after{content:"";position:absolute;right:-60px;top:-60px;width:180px;height:180px;border-radius:50%;
+  background:radial-gradient(circle,rgba(244,194,91,.28),transparent 70%);pointer-events:none}
+.fortune-text{position:relative;font-size:clamp(1.05rem,4.2vw,1.3rem);font-weight:500;line-height:1.5;margin:6px 0 14px;color:#fff;overflow-wrap:anywhere}
+.fortune small{display:block;color:var(--muted);font-size:.75rem;margin-top:10px}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;cursor:pointer;border:0;border-radius:14px;
+  padding:13px 20px;font-weight:600;font-size:1rem;text-decoration:none;min-height:48px;transition:transform .15s ease,filter .15s ease}
+.btn:active{transform:scale(.97)}
+.btn-gold{color:#2a1500;background:linear-gradient(180deg,var(--gold-light),var(--gold) 55%,var(--gold-dark));box-shadow:0 8px 24px rgba(244,194,91,.3)}
+.btn-ghost{color:var(--text);background:rgba(255,255,255,.07);border:1px solid var(--line)}
+.btn:hover{filter:brightness(1.08)}
+
+/* create box */
+.create h2{font-size:1.4rem}
+.field{display:flex;gap:10px;flex-wrap:wrap}
+.field input{flex:1 1 220px;min-width:0;min-height:50px;border-radius:14px;border:1.5px solid var(--line);background:rgba(6,9,24,.6);
+  color:var(--text);padding:12px 14px;font-size:1.05rem}
+.field input::placeholder{color:#8f89b0}
+.field input:focus{border-color:var(--gold);outline:none;box-shadow:0 0 0 3px rgba(244,194,91,.2)}
+.field .btn{flex:1 1 180px}
+.form-msg{min-height:1.3em;margin:8px 0 0;font-size:.88rem;color:#ffb4c8}
+.result{display:none;margin-top:16px}
+.result.on{display:block;animation:showIn .5s ease both}
+.link-row{display:flex;gap:8px}
+.link-row input{flex:1;min-width:0;border-radius:12px;border:1px solid var(--line);background:rgba(6,9,24,.6);color:var(--gold-light);padding:10px 12px;font-size:.9rem}
+.share-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:12px}
+.share-grid .btn{font-size:.95rem;padding:12px 10px;color:#fff}
+.s-wa{background:#1f9d55}.s-fb{background:#1b5fd6}.s-tg{background:#1e88c9}.s-x{background:#111;border:1px solid #444}
+.s-native{background:linear-gradient(180deg,#7d3be0,#5420b0)}
+.s-copy{background:rgba(255,255,255,.1);border:1px solid var(--line)}
+.share-grid .wide,.share-grid .s-copy{grid-column:1/-1}
+@media (min-width:600px){.share-grid{grid-template-columns:repeat(3,1fr)}.share-grid .s-copy{grid-column:span 2}}
+.copied{color:#9ff0c0 !important}
+
+/* floating create button (mobile) */
+.float-create{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));transform:translate(-50%,0);z-index:5;
+  display:none;box-shadow:0 10px 30px rgba(0,0,0,.5);transition:opacity .25s ease,transform .25s ease;white-space:nowrap}
+.float-create.hidden{opacity:0;pointer-events:none;transform:translate(-50%,20px)}
+@media (max-width:767px){.float-create.ready{display:inline-flex}}
+
+/* footer */
+.site-footer{text-align:center;color:var(--muted);font-size:.85rem;padding:10px 0 4px}
+.site-footer .credit{display:block;margin-top:4px;font-size:.78rem;opacity:.8}
+
+/* blog posts (non-homepage on Blogger) */
+.post-page{position:relative;z-index:1;max-width:780px;margin:0 auto;padding:20px 16px}
+.post-page article{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px;margin-bottom:20px}
+.post-page img{max-width:100%;height:auto}
+
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001ms !important;animation-iteration-count:1 !important;transition:none !important;scroll-behavior:auto !important}
+  .flip .new{transform:none;opacity:1}.flip .old{opacity:0}
+}
+
+/* hide Blogger's default blog widget output on the wishing page */
+#main-hidden,.blog-posts,.blog-pager,.feed-links,.status-msg-wrap,#Blog1{display:none!important}
+#navbar,#navbar-iframe,.navbar{display:none!important}
+]]></b:skin>
+<!-- ========================================================
+     ADSTERRA POPUNDER (optional)
+     Paste your Popunder script on the line below (inside <head>).
+     ======================================================== -->
+<!-- ADSTERRA POPUNDER: paste your popunder code here -->
+</head>
+<body>
+<canvas aria-hidden="true" id="fx"></canvas>
+
+<div class="ny-wrap">
+
+  <div class="topbar">
+    <button aria-pressed="false" class="sound-btn" id="soundBtn" type="button"><span aria-hidden="true" id="soundIcon">🔇</span> <span id="soundText">Sound off</span></button>
+  </div>
+
+  <!-- ========================================================
+       ADSTERRA SLOT 1A (DESKTOP / TABLET, 728x90)
+       Paste your 728x90 banner code INSIDE the div below.
+       Shown on screens 768px and wider.
+       ======================================================== -->
+  <div class="ad-slot ad-728x90 ad-desktop" data-label="Ad slot 1A · 728×90 (desktop)" id="ad-slot-1a"><!-- ADSTERRA SLOT 1A: paste your 728x90 code here --></div>
+
+  <!-- ========================================================
+       ADSTERRA SLOT 1B (MOBILE, 320x50)
+       Paste your 320x50 banner code INSIDE the div below.
+       Shown on screens narrower than 768px.
+       ======================================================== -->
+  <div class="ad-slot ad-320x50 ad-mobile" data-label="Ad slot 1B · 320×50 (mobile)" id="ad-slot-1b"><!-- ADSTERRA SLOT 1B: paste your 320x50 code here --></div>
+
+  <main class="stage" id="stage">
+
+    <!-- Gift intro: tap to open -->
+    <section class="gift-intro" id="giftIntro">
+      <h1 id="giftTitle">You have a New Year surprise 🎁</h1>
+      <p id="giftSub">Someone wanted to make your 2027 start with a smile.</p>
+      <button aria-label="Open the gift" class="gift" id="giftBtn" type="button">
+        <span class="glow"></span>
+        <span class="lid"><span class="bow"></span></span>
+        <span class="box"></span>
+      </button>
+      <div class="tap-hint">Tap the gift to open it</div>
+    </section>
+
+    <!-- The show (revealed after the gift opens) -->
+    <section aria-live="polite" class="show" id="show">
+      <div class="sender" id="senderWrap"><span class="name" id="senderName"></span></div>
+      <p class="wishes" id="wishesLine">wishes you a</p>
+      <h2 class="title">Happy New Year</h2>
+      <div aria-label="2027" class="year" role="img">
+        <span class="digit">2</span><span class="digit">0</span><span class="digit">2</span><span class="flip" id="flip"><span class="digit old">6</span><span class="digit new">7</span></span>
+      </div>
+      <p class="year-sub">Goodbye 2026. Hello 2027 ✨</p>
+
+      <div class="panel" id="cdPanel">
+        <h2 id="cdTitle">Countdown to 2027</h2>
+        <p class="lead" id="cdLead">Midnight in your time zone</p>
+        <div class="countdown" id="countdown">
+          <div class="cd-box"><span class="cd-num" id="cdD">00</span><span class="cd-label">Days</span></div>
+          <div class="cd-box"><span class="cd-num" id="cdH">00</span><span class="cd-label">Hours</span></div>
+          <div class="cd-box"><span class="cd-num" id="cdM">00</span><span class="cd-label">Minutes</span></div>
+          <div class="cd-box"><span class="cd-num" id="cdS">00</span><span class="cd-label">Seconds</span></div>
+        </div>
+        <div class="newyear-msg">Happy New Year 2027! 🎉</div>
+      </div>
+
+      <div class="panel fortune" id="fortuneCard">
+        <h2 id="fortuneTitle">Your 2027 fortune 🔮</h2>
+        <p class="fortune-text" id="fortuneText"></p>
+        <button class="btn btn-ghost" id="fortuneShare" type="button">Share this fortune</button>
+        <small>Just for fun. Enter your own name below to see yours.</small>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========================================================
+       ADSTERRA SLOT 2 (IN-CONTENT, 300x250)
+       Paste your 300x250 banner code INSIDE the div below.
+       ======================================================== -->
+  <div class="ad-slot ad-300x250" data-label="Ad slot 2 · 300×250" id="ad-slot-2"><!-- ADSTERRA SLOT 2: paste your 300x250 code here --></div>
+
+  <!-- Create your own wish -->
+  <section class="panel create" id="create">
+    <h2>Create your own wish</h2>
+    <p class="lead">Type your name to get a personal New Year link, then send it to your friends and family.</p>
+    <form autocomplete="off" id="createForm" novalidate="novalidate">
+      <label class="sr-only" for="nameInput">Your name</label>
+      <div class="field">
+        <input enterkeyhint="go" id="nameInput" maxlength="30" placeholder="Enter your name" type="text"/>
+        <button class="btn btn-gold" type="submit">Create my wish link</button>
+      </div>
+      <p aria-live="polite" class="form-msg" id="formMsg"></p>
+    </form>
+
+    <div class="result" id="result">
+      <div class="link-row">
+        <label class="sr-only" for="linkOut">Your wish link</label>
+        <input id="linkOut" readonly="readonly" type="text"/>
+        <button class="btn btn-ghost" id="previewBtn" type="button">Preview</button>
+      </div>
+      <div class="share-grid">
+        <button class="btn s-native wide" hidden="hidden" id="shNative" type="button">📤 Share</button>
+        <a class="btn s-wa" href="#" id="shWa" rel="noopener" target="_blank">WhatsApp</a>
+        <a class="btn s-fb" href="#" id="shFb" rel="noopener" target="_blank">Facebook</a>
+        <a class="btn s-tg" href="#" id="shTg" rel="noopener" target="_blank">Telegram</a>
+        <a class="btn s-x" href="#" id="shX" rel="noopener" target="_blank">X</a>
+        <button class="btn s-copy" id="shCopy" type="button">Copy link</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================
+       ADSTERRA SLOT 3 (UNDER SHARE BUTTONS, 300x250 or Native Banner)
+       Paste your 300x250 or Native Banner code INSIDE the div below.
+       ======================================================== -->
+  <div class="ad-slot ad-300x250" data-label="Ad slot 3 · 300×250 or native banner" id="ad-slot-3"><!-- ADSTERRA SLOT 3: paste your 300x250 or native banner code here --></div>
+
+  <!-- ========================================================
+       ADSTERRA SLOT 4A (FOOTER, DESKTOP / TABLET, 468x60)
+       ======================================================== -->
+  <div class="ad-slot ad-468x60 ad-desktop" data-label="Ad slot 4A · 468×60 (desktop)" id="ad-slot-4a"><!-- ADSTERRA SLOT 4A: paste your 468x60 code here --></div>
+
+  <!-- ========================================================
+       ADSTERRA SLOT 4B (FOOTER, MOBILE, 320x50)
+       ======================================================== -->
+  <div class="ad-slot ad-320x50 ad-mobile" data-label="Ad slot 4B · 320×50 (mobile)" id="ad-slot-4b"><!-- ADSTERRA SLOT 4B: paste your 320x50 code here --></div>
+
+  <footer class="site-footer" id="footer">
+    © 2027 · Made with ❤
+    <span class="credit">Wishing page by <a href="#" rel="noopener">Your Name</a></span>
+  </footer>
+</div>
+
+<a class="btn btn-gold float-create" href="#create" id="floatCreate">✨ Create your own wish</a>
+
+
+<div id='main-hidden' style='display:none'>
+<b:section class='main' id='main' showaddelement='no'>
+<b:widget id='Blog1' locked='true' title='Blog Posts' type='Blog'/>
+</b:section>
+</div>
+
+<script type='text/javascript'>
+//<![CDATA[
+(function () {
+  'use strict';
+
+  /* =======================================================
+     EASY SETTINGS (edit these)
+     ======================================================= */
+  var SETTINGS = {
+    showAdPlaceholders: true,   // false = hide the dashed "Ad slot" boxes when a slot is empty
+    maxNameLength: 30,
+    shareText: '🎆 {name} sent you a SECRET New Year 2027 surprise! 🎁✨ Open it 👉',
+    shareTextNoName: '🎆 You have a SECRET New Year 2027 surprise waiting! 🎁✨ Open it 👉',
+    fortuneShareText: '🔮 My 2027 fortune: "{fortune}" 😄 Get yours 👉'
+  };
+
+  /* Fortunes: one is picked from the name, so the same name always gets the same fortune. */
+  var FORTUNES = [
+    'A new hobby finds you in 2027, and you will be surprisingly good at it.',
+    'Your phone gallery in 2027 will be full of happy moments worth keeping.',
+    'An old friend will message you at exactly the right time.',
+    'You will finally finish that thing you keep saying you will finish.',
+    '2027 is the year you learn a skill that makes you proud.',
+    'Expect more laughter than last year. A lot more.',
+    'Someone will remember your kindness from 2026 and pay it forward.',
+    'Your best idea of 2027 arrives while you are making tea.',
+    'You will try a food you swore you would never eat, and love it.',
+    'A small trip in 2027 turns into a big memory.',
+    'Your confidence levels in 2027: fully charged at 100%.',
+    'You will say yes to something new, and it will be worth it.',
+    'Good news travels to you faster this year.',
+    'You will teach someone something that changes their day.',
+    'Your sleep schedule will improve. Maybe. We are optimistic.',
+    'Your 2027 playlist will be legendary.',
+    'A plan you have postponed for ages finally happens.',
+    'You will be the reason someone smiles every single week.',
+    'Your patience pays off in a way you do not expect.',
+    'Family dinners in 2027 will be louder and happier.',
+    'You will take more photos of sunsets than ever before.',
+    'Your to-do list will get shorter. Your fun list will get longer.',
+    'A random conversation in 2027 opens a brand new door.',
+    'You will discover your new favourite place to relax.',
+    'This year, your hard work starts to show. Keep going.',
+    'You will win at least one argument you were sure you would lose.',
+    'Your 2027 energy: calm mind, big dreams, steady steps.',
+    'Someone close will surprise you with a thoughtful gift.',
+    'You will make a decision in 2027 that future you will thank you for.',
+    'More good days than ordinary ones. That is the forecast.'
+  ];
+
+  var doc = document;
+  function $(id) { return doc.getElementById(id); }
+  var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---------------- name handling (safe) ---------------- */
+  function cleanName(raw) {
+    var s = String(raw == null ? '' : raw);
+    s = s.replace(/[\u0000-\u001F\u007F<>"'`\\{}\[\]=]/g, '').replace(/\s+/g, ' ').trim();
+    var chars = Array.from ? Array.from(s) : s.split('');
+    return chars.slice(0, SETTINGS.maxNameLength).join('').trim();
+  }
+  function readName() {
+    var n = '';
+    try { n = new URLSearchParams(window.location.search).get('n') || ''; } catch (e) { n = ''; }
+    if (!n && window.location.hash) {
+      try { n = new URLSearchParams(window.location.hash.replace(/^#/, '')).get('n') || ''; } catch (e2) { n = ''; }
+    }
+    return cleanName(n);
+  }
+  function baseUrl() {
+    return window.location.origin + window.location.pathname;
+  }
+  function makeLink(name) {
+    return baseUrl() + '?n=' + encodeURIComponent(name);
+  }
+  function hashName(str) {           // FNV-1a 32-bit
+    var h = 0x811c9dc5, s = str.toLowerCase().replace(/\s+/g, ' ').trim();
+    for (var i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 0x01000193) >>> 0; }
+    return h >>> 0;
+  }
+  function fortuneFor(name) {
+    if (!name) return FORTUNES[new Date().getDate() % FORTUNES.length];
+    return FORTUNES[hashName(name) % FORTUNES.length];
+  }
+
+  var senderName = readName();
+
+  /* ---------------- fill text ---------------- */
+  if (senderName) {
+    $('giftTitle').textContent = senderName + ' sent you a New Year surprise 🎁';
+    $('giftSub').textContent = 'Something special is waiting inside.';
+    $('senderName').textContent = senderName;
+    $('fortuneTitle').textContent = senderName + "'s 2027 fortune 🔮";
+    doc.title = senderName + ' wishes you a Happy New Year 2027 🎆';
+  } else {
+    $('senderWrap').style.display = 'none';
+    $('wishesLine').textContent = 'Wishing you a';
+    $('fortuneTitle').textContent = "Today's 2027 fortune 🔮";
+  }
+  $('fortuneText').textContent = fortuneFor(senderName);
+
+  /* ---------------- ad slots: placeholder only while empty ---------------- */
+  function checkAds() {
+    var slots = doc.querySelectorAll('.ad-slot');
+    for (var i = 0; i < slots.length; i++) {
+      var filled = !!slots[i].querySelector('*');
+      slots[i].classList.toggle('is-empty', !filled);
+      slots[i].classList.toggle('no-placeholder', !SETTINGS.showAdPlaceholders);
+    }
+  }
+  checkAds();
+  window.addEventListener('load', checkAds);
+
+  /* ---------------- sound (WebAudio, off by default) ---------------- */
+  var audioCtx = null, soundOn = false;
+  function ensureAudio() {
+    if (!audioCtx) {
+      var AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return null;
+      audioCtx = new AC();
+    }
+    if (audioCtx.state === 'suspended') audioCtx.resume();
+    return audioCtx;
+  }
+  function noiseBuffer(ctx, secs) {
+    var len = Math.floor(ctx.sampleRate * secs), buf = ctx.createBuffer(1, len, ctx.sampleRate), d = buf.getChannelData(0);
+    for (var i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 2);
+    return buf;
+  }
+  function playBoom(strength) {
+    if (!soundOn) return;
+    var ctx = ensureAudio(); if (!ctx) return;
+    var t = ctx.currentTime, src = ctx.createBufferSource(), f = ctx.createBiquadFilter(), g = ctx.createGain();
+    src.buffer = noiseBuffer(ctx, 0.9);
+    f.type = 'lowpass'; f.frequency.setValueAtTime(2400, t); f.frequency.exponentialRampToValueAtTime(180, t + 0.8);
+    g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.5 * (strength || 1), t + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.85);
+    src.connect(f); f.connect(g); g.connect(ctx.destination); src.start(t); src.stop(t + 0.9);
+  }
+  function playPop() {
+    if (!soundOn) return;
+    var ctx = ensureAudio(); if (!ctx) return;
+    var t = ctx.currentTime, o = ctx.createOscillator(), g = ctx.createGain();
+    o.type = 'triangle'; o.frequency.setValueAtTime(900, t); o.frequency.exponentialRampToValueAtTime(140, t + 0.18);
+    g.gain.setValueAtTime(0.35, t); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.22);
+    o.connect(g); g.connect(ctx.destination); o.start(t); o.stop(t + 0.25);
+  }
+  $('soundBtn').addEventListener('click', function () {
+    soundOn = !soundOn;
+    this.setAttribute('aria-pressed', soundOn ? 'true' : 'false');
+    $('soundIcon').textContent = soundOn ? '🔊' : '🔇';
+    $('soundText').textContent = soundOn ? 'Sound on' : 'Sound off';
+    if (soundOn) { ensureAudio(); playPop(); }
+  });
+
+  /* ---------------- canvas fireworks + confetti ---------------- */
+  var cv = $('fx'), ctx2d = cv.getContext('2d'), W = 0, H = 0, DPR = 1;
+  var rockets = [], sparks = [], confetti = [], running = false, revealed = false, autoTimer = 0, lastT = 0;
+  var MAX_SPARKS = window.innerWidth < 600 ? 320 : 520;
+  var COLORS = ['#f4c25b', '#fff1c2', '#ff7eb6', '#8fd3ff', '#b78cff', '#ffffff', '#ffb35c'];
+
+  function resize() {
+    DPR = Math.min(window.devicePixelRatio || 1, 1.5);
+    W = window.innerWidth; H = window.innerHeight;
+    cv.width = Math.floor(W * DPR); cv.height = Math.floor(H * DPR);
+    ctx2d.setTransform(DPR, 0, 0, DPR, 0, 0);
+  }
+  resize();
+  window.addEventListener('resize', resize);
+
+  function rand(a, b) { return a + Math.random() * (b - a); }
+  function pick(a) { return a[(Math.random() * a.length) | 0]; }
+
+  function launch(x, y, fromTap) {
+    var tx = x == null ? rand(W * 0.15, W * 0.85) : x;
+    var ty = y == null ? rand(H * 0.12, H * 0.42) : y;
+    if (reduceMotion) { burst(tx, ty, 26); return; }
+    var sx = fromTap ? tx + rand(-30, 30) : tx + rand(-60, 60);
+    rockets.push({ x: sx, y: H + 10, tx: tx, ty: ty, sx: sx, sy: H + 10, p: 0, dur: rand(0.75, 1.05), color: pick(COLORS) });
+    start();
+  }
+  function burst(x, y, count) {
+    var c1 = pick(COLORS), c2 = pick(COLORS), n = count || (W < 600 ? 60 : 85);
+    if (sparks.length + n > MAX_SPARKS) n = Math.max(10, MAX_SPARKS - sparks.length);
+    for (var i = 0; i < n; i++) {
+      var a = (Math.PI * 2 * i) / n + rand(-0.05, 0.05), sp = rand(1.4, 4.2) * (W < 600 ? 0.85 : 1);
+      sparks.push({ x: x, y: y, px: x, py: y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, life: 1, decay: rand(0.010, 0.018), color: i % 2 ? c1 : c2 });
+    }
+    playBoom(0.8);
+    start();
+  }
+  function addConfetti(n) {
+    if (reduceMotion) return;
+    for (var i = 0; i < n; i++) {
+      confetti.push({ x: rand(0, W), y: rand(-H * 0.6, -10), w: rand(5, 9), h: rand(8, 14), vy: rand(0.6, 1.6), vx: rand(-0.3, 0.3),
+        r: rand(0, 6.28), vr: rand(-0.06, 0.06), color: pick(COLORS), star: Math.random() < 0.3, life: 1 });
+    }
+    start();
+  }
+
+  function frame(t) {
+    if (!running) return;
+    var dt = lastT ? Math.min((t - lastT) / 16.67, 3) : 1; lastT = t;
+    ctx2d.clearRect(0, 0, W, H);
+    ctx2d.globalCompositeOperation = 'lighter';
+
+    for (var i = rockets.length - 1; i >= 0; i--) {
+      var r = rockets[i];
+      r.p += dt / (r.dur * 60);
+      var e = 1 - Math.pow(1 - Math.min(r.p, 1), 3);
+      var ox = r.x, oy = r.y;
+      r.x = r.sx + (r.tx - r.sx) * e; r.y = r.sy + (r.ty - r.sy) * e;
+      ctx2d.strokeStyle = r.color; ctx2d.lineWidth = 2.2; ctx2d.globalAlpha = 0.9;
+      ctx2d.beginPath(); ctx2d.moveTo(ox, oy + 10); ctx2d.lineTo(r.x, r.y); ctx2d.stroke();
+      if (r.p >= 1) { rockets.splice(i, 1); burst(r.tx, r.ty); }
+    }
+    for (var j = sparks.length - 1; j >= 0; j--) {
+      var s = sparks[j];
+      s.px = s.x; s.py = s.y;
+      s.vx *= Math.pow(0.975, dt); s.vy = s.vy * Math.pow(0.975, dt) + 0.045 * dt;
+      s.x += s.vx * dt; s.y += s.vy * dt; s.life -= s.decay * dt;
+      if (s.life <= 0) { sparks.splice(j, 1); continue; }
+      ctx2d.globalAlpha = s.life; ctx2d.strokeStyle = s.color; ctx2d.lineWidth = 2;
+      ctx2d.beginPath(); ctx2d.moveTo(s.px - s.vx * 2, s.py - s.vy * 2); ctx2d.lineTo(s.x, s.y); ctx2d.stroke();
+    }
+    ctx2d.globalCompositeOperation = 'source-over';
+    for (var k = confetti.length - 1; k >= 0; k--) {
+      var c = confetti[k];
+      c.y += c.vy * dt; c.x += (c.vx + Math.sin((t / 700) + k) * 0.35) * dt; c.r += c.vr * dt;
+      if (c.y > H + 20) { if (revealed && confetti.length <= 60) { c.y = -20; c.x = rand(0, W); } else { confetti.splice(k, 1); continue; } }
+      ctx2d.globalAlpha = 0.85; ctx2d.fillStyle = c.color;
+      ctx2d.save(); ctx2d.translate(c.x, c.y); ctx2d.rotate(c.r);
+      if (c.star) { ctx2d.beginPath(); ctx2d.arc(0, 0, c.w * 0.35, 0, 6.283); ctx2d.fill(); }
+      else ctx2d.fillRect(-c.w / 2, -c.h / 2, c.w, c.h * Math.abs(Math.cos(c.r)) + 1);
+      ctx2d.restore();
+    }
+    ctx2d.globalAlpha = 1;
+    if (!rockets.length && !sparks.length && !confetti.length) { running = false; ctx2d.clearRect(0, 0, W, H); return; }
+    requestAnimationFrame(frame);
+  }
+  function start() { if (!running && !doc.hidden) { running = true; lastT = 0; requestAnimationFrame(frame); } }
+
+  function scheduleAuto() {
+    clearTimeout(autoTimer);
+    if (reduceMotion || !revealed) return;
+    var fast = doc.body.classList.contains('is-newyear');
+    autoTimer = setTimeout(function () {
+      if (!doc.hidden) { launch(); if (fast && Math.random() < 0.5) launch(); }
+      scheduleAuto();
+    }, fast ? rand(600, 1100) : rand(1300, 2400));
+  }
+  doc.addEventListener('visibilitychange', function () {
+    if (doc.hidden) { running = false; clearTimeout(autoTimer); }
+    else { start(); scheduleAuto(); }
+  });
+
+  /* tap anywhere (not on controls or ads) = firework */
+  doc.addEventListener('pointerdown', function (ev) {
+    if (!revealed) return;
+    var tgt = ev.target;
+    if (tgt.closest && tgt.closest('a,button,input,label,textarea,select,.ad-slot,form,iframe')) return;
+    launch(ev.clientX, ev.clientY, true);
+  });
+
+  /* ---------------- gift open ---------------- */
+  var giftBtn = $('giftBtn'), opening = false;
+  function reveal() {
+    if (opening) return; opening = true;
+    ensureAudio();
+    giftBtn.classList.remove('shake');
+    giftBtn.classList.add('shake');
+    setTimeout(function () {
+      giftBtn.classList.add('open'); playPop();
+      var rect = giftBtn.getBoundingClientRect();
+      burst(rect.left + rect.width / 2, rect.top + rect.height * 0.4, W < 600 ? 70 : 100);
+    }, reduceMotion ? 0 : 550);
+    setTimeout(function () { $('giftIntro').classList.add('leaving'); }, reduceMotion ? 0 : 1050);
+    setTimeout(function () {
+      $('giftIntro').style.display = 'none';
+      $('show').classList.add('on');
+      revealed = true;
+      setTimeout(function () { $('flip').classList.add('go'); }, 500);
+      if (!reduceMotion) {
+        launch(W * 0.25, H * 0.25); setTimeout(function () { launch(W * 0.75, H * 0.2); }, 350);
+        setTimeout(function () { launch(W * 0.5, H * 0.15); }, 700);
+        addConfetti(W < 600 ? 40 : 60);
+      }
+      scheduleAuto();
+      $('floatCreate').classList.add('ready');
+    }, reduceMotion ? 10 : 1450);
+  }
+  giftBtn.addEventListener('click', reveal);
+
+  /* ---------------- countdown ---------------- */
+  var target = new Date(2027, 0, 1, 0, 0, 0).getTime();   // midnight, visitor's local time
+  function pad(n) { return n < 10 ? '0' + n : String(n); }
+  var cdTimer = 0;
+  function tick() {
+    var diff = target - Date.now();
+    if (diff <= 0) {
+      if (!doc.body.classList.contains('is-newyear')) {
+        doc.body.classList.add('is-newyear');
+        $('cdTitle').textContent = 'Welcome to 2027';
+        $('cdLead').textContent = 'The new year has begun. Make it a great one.';
+        if (revealed) { for (var i = 0; i < 4; i++) setTimeout(function () { launch(); }, i * 250); addConfetti(40); scheduleAuto(); }
+      }
+      clearInterval(cdTimer);
+      return;
+    }
+    var s = Math.floor(diff / 1000);
+    $('cdD').textContent = pad(Math.floor(s / 86400));
+    $('cdH').textContent = pad(Math.floor((s % 86400) / 3600));
+    $('cdM').textContent = pad(Math.floor((s % 3600) / 60));
+    $('cdS').textContent = pad(s % 60);
+  }
+  tick();
+  cdTimer = setInterval(tick, 1000);
+
+  /* ---------------- create + share ---------------- */
+  var currentLink = '', currentText = '';
+  function setShareTargets(link, text) {
+    currentLink = link; currentText = text;
+    var eu = encodeURIComponent(link), et = encodeURIComponent(text);
+    $('shWa').href = 'https://wa.me/?text=' + encodeURIComponent(text + ' ' + link);
+    $('shFb').href = 'https://www.facebook.com/sharer/sharer.php?u=' + eu;
+    $('shTg').href = 'https://t.me/share/url?url=' + eu + '&text=' + et;
+    $('shX').href = 'https://twitter.com/intent/tweet?text=' + et + '&url=' + eu;
+  }
+  if (navigator.share) $('shNative').hidden = false;
+
+  $('createForm').addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    var raw = $('nameInput').value, name = cleanName(raw);
+    if (!name) { $('formMsg').textContent = 'Please enter your name to create your link.'; $('nameInput').focus(); return; }
+    $('formMsg').textContent = '';
+    $('nameInput').value = name;
+    var link = makeLink(name);
+    $('linkOut').value = link;
+    setShareTargets(link, SETTINGS.shareText.replace('{name}', name));
+    $('result').classList.add('on');
+    try { localStorage.setItem('ny27name', name); } catch (e) {}
+    if (revealed) { var r = $('create').getBoundingClientRect(); launch(r.left + r.width / 2, Math.max(60, r.top - 20), true); }
+  });
+  try { var saved = localStorage.getItem('ny27name'); if (saved) $('nameInput').value = cleanName(saved); } catch (e) {}
+
+  $('previewBtn').addEventListener('click', function () { if (currentLink) window.location.href = currentLink; });
+
+  function copyText(txt, btn, okLabel) {
+    function done() { var old = btn.textContent; btn.textContent = okLabel; btn.classList.add('copied'); setTimeout(function () { btn.textContent = old; btn.classList.remove('copied'); }, 1800); }
+    if (navigator.clipboard && window.isSecureContext) { navigator.clipboard.writeText(txt).then(done, fallback); } else fallback();
+    function fallback() {
+      var ta = doc.createElement('textarea'); ta.value = txt; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.opacity = '0';
+      doc.body.appendChild(ta); ta.select(); try { doc.execCommand('copy'); } catch (e) {} doc.body.removeChild(ta); done();
+    }
+  }
+  $('shCopy').addEventListener('click', function () { if (currentLink) copyText(currentLink, this, 'Link copied ✓'); });
+  $('shNative').addEventListener('click', function () {
+    if (navigator.share && currentLink) navigator.share({ title: 'Happy New Year 2027', text: currentText, url: currentLink }).catch(function () {});
+  });
+
+  $('fortuneShare').addEventListener('click', function () {
+    var link = senderName ? makeLink(senderName) : baseUrl();
+    var text = SETTINGS.fortuneShareText.replace('{fortune}', $('fortuneText').textContent);
+    if (navigator.share) { navigator.share({ title: 'My 2027 fortune', text: text, url: link }).catch(function () {}); }
+    else copyText(text + ' ' + link, this, 'Copied, paste it anywhere ✓');
+  });
+
+  /* ---------------- floating create button: hide near the form/footer ---------------- */
+  var floatBtn = $('floatCreate'), zones = {};
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { zones[en.target.id] = en.isIntersecting; });
+      var any = false; for (var z in zones) { if (zones[z]) any = true; }
+      floatBtn.classList.toggle('hidden', any);
+    }, { rootMargin: '-' + Math.max(0, window.innerHeight - 96) + 'px 0px 0px 0px' });
+    /* hide the button whenever the form, an ad slot or the footer sits behind it */
+    io.observe($('create')); io.observe($('footer'));
+    var adEls = doc.querySelectorAll('.ad-slot');
+    for (var a = 0; a < adEls.length; a++) io.observe(adEls[a]);
+  }
+  floatBtn.addEventListener('click', function () { setTimeout(function () { $('nameInput').focus({ preventScroll: true }); }, 450); });
+})();
+
+//]]>
+</script>
+<!-- ========================================================
+     ADSTERRA SOCIAL BAR (optional)
+     Paste your Social Bar script on the line below (just before </body>).
+     ======================================================== -->
+<!-- ADSTERRA SOCIAL BAR: paste your social bar code here -->
+</body>
+</html>
